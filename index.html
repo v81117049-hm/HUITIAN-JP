@@ -155,6 +155,23 @@
     border-bottom:1px solid var(--gold-dim); padding-bottom:5px;
   }
   .text-link:hover{color:var(--gold); border-color:var(--gold)}
+  /* partner schools */
+  .partners{margin-top:64px}
+  .partners-head{display:grid; grid-template-columns:280px 1fr; gap:24px 56px; align-items:start; margin-bottom:36px}
+  .partners-head h3{font-size:22px; letter-spacing:.05em; line-height:1.5}
+  .partners-head h3::after{content:""; display:block; width:44px; height:1px; background:var(--gold); margin-top:18px}
+  .partners-head p{margin:4px 0 0; color:var(--muted); max-width:680px}
+  .partner-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+  .partner-card{border:1px solid var(--line); background:var(--panel); padding:42px 42px 36px; position:relative}
+  .partner-card::before{content:""; position:absolute; top:0; left:42px; right:42px; height:1px; background:var(--gold)}
+  .partner-card .tag{font-family:var(--latin); font-size:13px; letter-spacing:.3em; text-transform:uppercase; color:var(--gold)}
+  .partner-card h4{font-family:var(--serif); color:var(--ink); font-size:clamp(21px,2.6vw,26px); font-weight:600; letter-spacing:.04em; line-height:1.45; margin:16px 0 8px}
+  .partner-card .p-sub{color:var(--gold-soft); font-size:14px; letter-spacing:.05em; margin:0 0 22px}
+  .partner-card .p-body{color:var(--muted); font-size:15px; margin:0 0 26px}
+  .partner-meta{border-top:1px solid var(--line-soft); margin:0; padding:0; list-style:none}
+  .partner-meta li{display:flex; gap:18px; flex-wrap:wrap; padding:13px 2px; border-bottom:1px solid var(--line-soft); font-size:14.5px; color:#d7dce2}
+  .partner-meta b{flex:0 0 96px; color:var(--gold-soft); font-size:12.5px; letter-spacing:.16em; font-weight:700; padding-top:3px}
+  .partners .note{margin-top:22px}
   .other{margin-top:56px; display:grid; grid-template-columns:280px 1fr; gap:24px 56px; align-items:start}
   .other h3{font-size:17px; letter-spacing:.05em; padding-top:6px}
   .chips{display:flex; flex-wrap:wrap; gap:12px; padding:0; margin:0; list-style:none}
@@ -285,6 +302,8 @@
     .property-head{grid-template-columns:1fr}
     .other{grid-template-columns:1fr; gap:18px}
     .other .note{grid-column:1}
+    .partners-head,.partner-grid{grid-template-columns:1fr}
+    .partners-head{gap:18px}
   }
   @media (max-width:640px){
     .wrap{padding:0 20px}
@@ -297,6 +316,8 @@
     nav.links a{padding:8px 9px; font-size:13.5px}
     nav.links a::after{left:9px; right:9px}
     .feature .body{padding:34px 26px}
+    .partner-card{padding:34px 26px 30px}
+    .partner-card::before{left:26px; right:26px}
     .metric{padding:26px 22px 24px}
     .spec th,.spec td,table.company th,table.company td{display:block; width:auto; padding:6px 2px}
     .spec th,table.company th{padding-top:16px; white-space:normal}
@@ -482,6 +503,50 @@
             ※ 入学・在留資格の可否は学校および関係機関の審査によります。在留資格申請書類の作成および申請取次は行っておりません。必要に応じて行政書士等の専門家をご紹介します。</p>
         </div>
       </article>
+
+      <div class="partners">
+        <div class="partners-head">
+          <h3 data-ja="提携校・学生募集協力機関" data-zh="合作学校・学生招生协作机构">提携校・学生募集協力機関</h3>
+          <p data-ja="当社は、下記の学校より学生募集に関する委託を受けています。学校のご紹介、優秀な学生の推薦、入学手続きに関するご相談と、来日前後の生活に関するご案内を行います。"
+             data-zh="本公司已获得以下学校关于学生招生的授权委托，提供学校介绍、优秀学生推荐、入学手续咨询，以及来日前后的生活指导。">
+            当社は、下記の学校より学生募集に関する委託を受けています。学校のご紹介、優秀な学生の推薦、入学手続きに関するご相談と、来日前後の生活に関するご案内を行います。</p>
+        </div>
+        <div class="partner-grid">
+          <article class="partner-card">
+            <span class="tag">Partner School 01</span>
+            <h4 data-ja="東京三立学院" data-zh="东京三立学院">東京三立学院</h4>
+            <p class="p-sub" data-ja="財団法人日本語教育振興協会認定校" data-zh="财团法人日本语教育振兴协会认定校">財団法人日本語教育振興協会認定校</p>
+            <p class="p-body"
+               data-ja="中華人民共和国における学生募集に関して委託を受け、日本での日本語学習を希望される方の中から優秀な人材を推薦するとともに、入学手続き、日本の生活習慣や基本的な法令等に関するご相談・ご案内を行います。"
+               data-zh="受托在中国开展学生招生，从希望在日本学习日语的人士中推荐优秀人才，并就入学手续、日本的生活习惯与基本法律法规等提供咨询与指导。">
+              中華人民共和国における学生募集に関して委託を受け、日本での日本語学習を希望される方の中から優秀な人材を推薦するとともに、入学手続き、日本の生活習慣や基本的な法令等に関するご相談・ご案内を行います。</p>
+            <ul class="partner-meta">
+              <li><b data-ja="委託内容" data-zh="委托内容">委託内容</b><span data-ja="学生募集に関する業務" data-zh="学生招生相关业务">学生募集に関する業務</span></li>
+              <li><b data-ja="委託書" data-zh="委托书">委託書</b><span data-ja="2026年2月20日" data-zh="2026年2月20日">2026年2月20日</span></li>
+              <li><b data-ja="有効期間" data-zh="有效期间">有効期間</b><span data-ja="作成日より10年間" data-zh="自作成之日起10年">作成日より10年間</span></li>
+            </ul>
+          </article>
+          <article class="partner-card">
+            <span class="tag">Partner School 02</span>
+            <h4 data-ja="学校法人 新大阪外国語学院" data-zh="学校法人 新大阪外国语学院">学校法人 新大阪外国語学院</h4>
+            <p class="p-sub" data-ja="Shin-Osaka Foreign Language Institute／大阪市東淀川区東中島"
+               data-zh="Shin-Osaka Foreign Language Institute／大阪市东淀川区东中岛">Shin-Osaka Foreign Language Institute／大阪市東淀川区東中島</p>
+            <p class="p-body"
+               data-ja="当校協力機関として学生募集業務の委託を受け、学校のご紹介と入学手続きに関するご相談、来日後の生活に関するご案内を行います。"
+               data-zh="作为该校的协作机构，受托开展学生招生业务，提供学校介绍、入学手续咨询，以及来日后的生活指导。">
+              当校協力機関として学生募集業務の委託を受け、学校のご紹介と入学手続きに関するご相談、来日後の生活に関するご案内を行います。</p>
+            <ul class="partner-meta">
+              <li><b data-ja="委託内容" data-zh="委托内容">委託内容</b><span data-ja="協力機関として学生募集業務" data-zh="作为协作机构的学生招生业务">協力機関として学生募集業務</span></li>
+              <li><b data-ja="委託状" data-zh="委托状">委託状</b><span data-ja="2026年2月20日" data-zh="2026年2月20日">2026年2月20日</span></li>
+              <li><b data-ja="有効期限" data-zh="有效期限">有効期限</b><span data-ja="発行日より1年間" data-zh="自发行之日起1年">発行日より1年間</span></li>
+            </ul>
+          </article>
+        </div>
+        <p class="note"
+           data-ja="※ 入学の可否は各学校の審査によります。当社は在留資格申請書類の作成および申請取次は行っておりません。必要に応じて行政書士等の専門家をご紹介します。"
+           data-zh="※ 是否录取取决于各学校的审查。本公司不代做在留资格申请文件、不做申请取次；需要时可介绍行政书士等专家。">
+          ※ 入学の可否は各学校の審査によります。当社は在留資格申請書類の作成および申請取次は行っておりません。必要に応じて行政書士等の専門家をご紹介します。</p>
+      </div>
 
       <div class="other">
         <h3 data-ja="定款に定める事業目的（抜粋）" data-zh="公司章程规定的业务目的（节选）">定款に定める事業目的（抜粋）</h3>
@@ -743,6 +808,10 @@
               <td data-ja="不動産の賃貸・管理（自社所有物件）、留学生の紹介・生活サポート、翻訳・通訳、経営コンサルティング 等"
                   data-zh="不动产租赁・管理（自有房产）、留学生介绍・生活支持、翻译・口译、经营咨询等">
                 不動産の賃貸・管理（自社所有物件）、留学生の紹介・生活サポート、翻訳・通訳、経営コンサルティング 等</td></tr>
+            <tr><th data-ja="提携校" data-zh="合作学校">提携校</th>
+              <td data-ja="東京三立学院（学生募集に関する委託・2026年2月20日）、学校法人 新大阪外国語学院（協力機関として学生募集業務の委託・2026年2月20日）"
+                  data-zh="东京三立学院（学生招生委托・2026年2月20日）、学校法人 新大阪外国语学院（作为协作机构的学生招生业务委托・2026年2月20日）">
+                東京三立学院（学生募集に関する委託・2026年2月20日）、学校法人 新大阪外国語学院（協力機関として学生募集業務の委託・2026年2月20日）</td></tr>
           </tbody>
         </table>
         <div class="access-card">
