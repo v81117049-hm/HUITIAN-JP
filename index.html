@@ -210,11 +210,27 @@
   }
   .contact-box h3{font-size:22px; margin-bottom:12px}
   .contact-box p{color:var(--muted); margin:0 0 14px}
-  .pending{
-    display:flex; gap:12px; align-items:flex-start; background:var(--soft);
-    border-radius:12px; padding:16px 18px; font-size:14.5px;
+  .contact-list{list-style:none; margin:6px 0 0; padding:0; display:grid; gap:12px}
+  .contact-list li{
+    display:flex; align-items:center; gap:14px; background:var(--soft);
+    border-radius:12px; padding:15px 18px;
   }
-  .pending .ic{flex:0 0 22px; margin-top:2px; color:var(--teal)}
+  .contact-list .ic{
+    flex:0 0 38px; width:38px; height:38px; border-radius:50%;
+    background:var(--surface); color:var(--teal-dark);
+    display:grid; place-items:center;
+  }
+  .contact-list .c-label{display:block; font-size:12.5px; font-weight:700; letter-spacing:.1em; color:var(--muted); line-height:1.4}
+  .contact-list .c-value{font-size:17px; font-weight:700; line-height:1.45; word-break:break-all}
+  .contact-list a.c-value{color:var(--teal-dark); text-decoration:none}
+  .contact-list a.c-value:hover{text-decoration:underline}
+  .wechat-copy{
+    margin-left:auto; flex:0 0 auto; border:1px solid var(--line);
+    background:var(--surface); color:var(--teal-dark); border-radius:999px;
+    padding:8px 16px; font-weight:700; font-size:13.5px;
+  }
+  .wechat-copy:hover{border-color:var(--teal)}
+  .copy-status{font-size:13.5px; color:var(--muted); margin:10px 2px 0; min-height:1.4em}
   .checklist{margin:0; padding:0; list-style:none; display:grid; gap:10px}
   .checklist li{display:flex; gap:10px; font-size:15px; align-items:flex-start}
   .checklist li::before{
@@ -537,15 +553,48 @@
           <p data-ja="不動産管理のご相談、留学生紹介・サポートに関するご質問など、お気軽にお問い合わせください。日本語・中国語のどちらでも対応いたします。"
              data-zh="不动产管理咨询、留学生介绍与支持相关问题，欢迎随时联系。日语、中文均可对应。">
             不動産管理のご相談、留学生紹介・サポートに関するご質問など、お気軽にお問い合わせください。日本語・中国語のどちらでも対応いたします。</p>
-          <div class="pending">
-            <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
-              <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-            <span data-ja="電話番号・メールアドレスは現在準備中です。掲載まで今しばらくお待ちください。"
-                  data-zh="电话与邮箱正在准备中，敬请稍候，公布后将在此页面更新。">
-              電話番号・メールアドレスは現在準備中です。掲載まで今しばらくお待ちください。</span>
-          </div>
+          <ul class="contact-list">
+            <li>
+              <span class="ic" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>
+                <span class="c-label" data-ja="電話" data-zh="电话">電話</span>
+                <a class="c-value" href="tel:+818068081358">080-6808-1358</a>
+              </span>
+            </li>
+            <li>
+              <span class="ic" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>
+                <span class="c-label" data-ja="メール" data-zh="邮箱">メール</span>
+                <a class="c-value" href="mailto:kaitenkk@outlook.com">kaitenkk@outlook.com</a>
+              </span>
+            </li>
+            <li>
+              <span class="ic" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <circle cx="8.5" cy="11.5" r="1" fill="currentColor"/>
+                  <circle cx="12" cy="11.5" r="1" fill="currentColor"/>
+                  <circle cx="15.5" cy="11.5" r="1" fill="currentColor"/>
+                </svg>
+              </span>
+              <span>
+                <span class="c-label" data-ja="WeChat（微信）" data-zh="微信（WeChat）">WeChat（微信）</span>
+                <span class="c-value">V88061774</span>
+              </span>
+              <button type="button" class="wechat-copy" id="copy-wechat"
+                      data-ja="コピー" data-zh="复制">コピー</button>
+            </li>
+          </ul>
+          <p class="copy-status" id="wechat-msg" role="status" aria-live="polite"></p>
         </div>
         <div>
           <h3 data-ja="ご相談の際にお知らせいただきたいこと" data-zh="咨询时请告知以下信息">ご相談の際にお知らせいただきたいこと</h3>
@@ -608,6 +657,8 @@
     }
     var msg = document.getElementById('copy-msg');
     if (msg) msg.textContent = '';
+    var wmsg = document.getElementById('wechat-msg');
+    if (wmsg) wmsg.textContent = '';
   }
   btnJa.addEventListener('click', function(){ setLang('ja'); });
   btnZh.addEventListener('click', function(){ setLang('zh'); });
@@ -623,6 +674,21 @@
     }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(addr).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      done(false);
+    }
+  });
+
+  var wechatBtn = document.getElementById('copy-wechat');
+  wechatBtn.addEventListener('click', function(){
+    var msg = document.getElementById('wechat-msg');
+    function done(ok){
+      msg.textContent = ok
+        ? (lang === 'zh' ? '已复制微信号 V88061774。' : 'WeChat ID「V88061774」をコピーしました。')
+        : (lang === 'zh' ? '复制失败，请手动复制上方微信号。' : 'コピーできませんでした。上のWeChat IDをご利用ください。');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText('V88061774').then(function(){ done(true); }, function(){ done(false); });
     } else {
       done(false);
     }
